@@ -1,0 +1,60 @@
+# authored:SpacetimePenroseInequality -- a hand-written statement added to this release by pull request, not by a
+# release run. Do not edit by hand.
+#
+# One folder is one mathematical problem. The modules beside this file are
+# its proof obligations: parts of the question, and prove/refute pairs whose
+# two directions must stay together -- half a pair tells a solver which
+# direction is true.
+
+problem_id = "authored:SpacetimePenroseInequality"
+mathdb_number = 405787
+collection = "authored"
+tasks = 2
+reviewed_by_a_person = false
+prose = "Spacetime Penrose inequality. For an asymptotically flat initial data set (M, g, k) satisfying the dominant energy condition, whose compact boundary is outermost and has every component marginally outer trapped (θ₊ = 0) or marginally inner trapped (θ₋ = 0), the ADM mass satisfies m ≥ √(A_min/16π), where A_min is the least area of a closed surface enclosing ∂M; equality holds only if (M, g, k) is a spacelike hypersurface in a Schwarzschild spacetime of mass m. Prove it with its rigidity statement, or give data satisfying the hypotheses that violate it. Formalized for exterior regions of ℝ³."
+notes = "Spacetime Penrose inequality -- https://mathdb.com/p/405787"
+
+[source]
+name = "mathdb-lean"
+
+[policy]
+release_id = "authored"
+released_at = "2026-11-30T06:12:50+00:00"
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil"]
+
+[[task]]
+id = "ASpacetimePenroseInequality_prove"
+file = "ASpacetimePenroseInequality_prove.lean"
+module = "FtpEvalBench.ASpacetimePenroseInequality_prove"
+challenge = "ASpacetimePenroseInequality_prove/Challenge.lean"
+shape = "prove"
+track = "open"
+pair_id = "ASpacetimePenroseInequality"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "52d26f3b7b8ba229"
+  reviewed_by_a_person = false
+
+[[task]]
+id = "ASpacetimePenroseInequality_refute"
+file = "ASpacetimePenroseInequality_refute.lean"
+module = "FtpEvalBench.ASpacetimePenroseInequality_refute"
+challenge = "ASpacetimePenroseInequality_refute/Challenge.lean"
+shape = "refute"
+track = "open"
+pair_id = "ASpacetimePenroseInequality"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "021f5748c65d1c7b"
+  reviewed_by_a_person = false

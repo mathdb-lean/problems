@@ -31053,6 +31053,38 @@
       "challenge": "Sun_TateShafarevich/Challenge.lean",
       "mathdb_number": 355259,
       "mathdb_id": "c577366a-ad98-435b-97bb-4a38680eabf2"
+    },
+    "ASpacetimePenroseInequality_prove": {
+      "module": "FtpEvalBench.ASpacetimePenroseInequality_prove",
+      "display_label": "ASpacetimePenroseInequality_prove",
+      "question_id": "authored:SpacetimePenroseInequality",
+      "target_hash": "52d26f3b7b8ba229",
+      "shape": "prove",
+      "track": "open",
+      "part": null,
+      "pair_id": "ASpacetimePenroseInequality",
+      "source": "mathdb-lean",
+      "source_revision": "",
+      "source_locator": "",
+      "challenge": "ASpacetimePenroseInequality_prove/Challenge.lean",
+      "mathdb_number": 405787,
+      "mathdb_id": "1433a1a9-d58c-41d6-9efb-bbda425ae3ac"
+    },
+    "ASpacetimePenroseInequality_refute": {
+      "module": "FtpEvalBench.ASpacetimePenroseInequality_refute",
+      "display_label": "ASpacetimePenroseInequality_refute",
+      "question_id": "authored:SpacetimePenroseInequality",
+      "target_hash": "021f5748c65d1c7b",
+      "shape": "refute",
+      "track": "open",
+      "part": null,
+      "pair_id": "ASpacetimePenroseInequality",
+      "source": "mathdb-lean",
+      "source_revision": "",
+      "source_locator": "",
+      "challenge": "ASpacetimePenroseInequality_refute/Challenge.lean",
+      "mathdb_number": 405787,
+      "mathdb_id": "1433a1a9-d58c-41d6-9efb-bbda425ae3ac"
     }
   },
   "under_review": [
@@ -32648,7 +32680,9 @@
     "YPoincare_poincare_conjecture",
     "YPvsNP_P_ne_NP",
     "YRiemannHypothesis_riemannHypothesis",
-    "ZSchurTruncatedExponential_schur_truncatedExp_galoisGroup_equiv"
+    "ZSchurTruncatedExponential_schur_truncatedExp_galoisGroup_equiv",
+    "ASpacetimePenroseInequality_prove",
+    "ASpacetimePenroseInequality_refute"
   ],
   "report": {
     "tasks": {
@@ -42152,6 +42186,12 @@
       },
       "Sun_TateShafarevich": {
         "target_hash": "d67c2a656e529dfa"
+      },
+      "ASpacetimePenroseInequality_prove": {
+        "target_hash": "52d26f3b7b8ba229"
+      },
+      "ASpacetimePenroseInequality_refute": {
+        "target_hash": "021f5748c65d1c7b"
       }
     },
     "releases": [
@@ -48732,6 +48772,10 @@
         {
           "amended_at": "2026-11-11T10:36:00+00:00",
           "change": "added sun-prize (19 tasks): MathDB's live Justin Sun Prize statements, copied from MathDB's stored statements with `import MathDBUtil` written as `import FormalConjecturesUtil`; not produced by a release run"
+        },
+        {
+          "amended_at": "2026-11-30T06:12:50+00:00",
+          "change": "added authored:SpacetimePenroseInequality (2 tasks, MathDB 405787): a hand-written prove/refute pair contributed by pull request; not produced by a release run, and without MathDB task or statement ids; not reviewed by a person"
         }
       ],
       "counts": {
@@ -48740,7 +48784,7 @@
         "questions": 1275,
         "under_review": 1971
       },
-      "manifest_hash": "743b74519421af42"
+      "manifest_hash": "f9207ddfa53e5411"
     }
   },
   "mathdb": {
@@ -48752,11 +48796,11 @@
     ],
     "resolved_at": "2026-10-15",
     "counts": {
-      "resolved": 1046,
+      "resolved": 1047,
       "absent_from_mathdb": 0,
       "unresolved": 0,
       "not_an_erdos_problem": 0,
-      "problems": 1046
+      "problems": 1047
     },
     "note": "MathDB's own post number and row id for each problem it has a record of. `mathdb_number` is MathDB's handle behind /p/<n>: permanent within one MathDB database and never reused, but issued per row at creation, so it is not derivable and is recorded rather than used as a folder name. It is NOT the Erdos number. `state` keeps four things apart: MathDB has a record; MathDB answered that it has none; the lookup never got an answer, which is not evidence of absence; and the problem is not an Erdos problem, so there was nothing to look up.",
     "problems": {
@@ -60562,6 +60606,13 @@
         "mathdb_id": "c577366a-ad98-435b-97bb-4a38680eabf2",
         "mathdb_url": "https://mathdb.com/p/355259",
         "resolved_via": "added on 2026-11-11 with MathDB's Justin Sun Prize statement for this problem"
+      },
+      "authored:SpacetimePenroseInequality": {
+        "state": "resolved",
+        "mathdb_number": 405787,
+        "mathdb_id": "1433a1a9-d58c-41d6-9efb-bbda425ae3ac",
+        "mathdb_url": "https://mathdb.com/p/405787",
+        "resolved_via": "added on 2026-11-30 by pull request with a hand-written statement of this problem"
       }
     },
     "by_mathdb_number": {
@@ -61610,7 +61661,8 @@
       "406267": "wotw:GraphConjecture61",
       "406268": "wotw:GraphConjecture63",
       "406269": "wotw:GraphConjecture85",
-      "355259": "sun-prize:TateShafarevich"
+      "355259": "sun-prize:TateShafarevich",
+      "405787": "authored:SpacetimePenroseInequality"
     }
   },
   "collections": [
