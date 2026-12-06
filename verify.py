@@ -33,6 +33,8 @@ import sys
 import tomllib
 from pathlib import Path
 
+import library
+
 ROOT = Path(__file__).resolve().parent
 PROBLEMS = ROOT / "problems"
 
@@ -73,6 +75,8 @@ def main(argv: list[str]) -> int:
     under_review = set(manifest.get("under_review") or ())
     environment = manifest["environment"]
     toolchain = environment.get("toolchain") or {}
+    # MathDBLib modules a published statement imports, with the digest each is frozen at.
+    frozen = (manifest.get("mathdblib") or {}).get("modules", {})
 
     faults: list[str] = []
     # `problems/<MathDB number>/`: one folder per problem.
@@ -138,6 +142,9 @@ def main(argv: list[str]) -> int:
                 faults.append("%s: %s hashes to %s, release recorded %s"
                               % (label(folder), task_id, got, task["target_hash"]))
 
+            for fault in library.check_statement(module, task.get("library_hash"), frozen):
+                faults.append("%s: %s %s" % (label(folder), task_id, fault))
+
             evidence = recorded.get(task_id, {})
             for where, key, expected in (
                 (held, "mathdb_number", task.get("mathdb_number")),
@@ -150,6 +157,7 @@ def main(argv: list[str]) -> int:
                 (entry.get("environment", {}), "lean", toolchain.get("lean")),
                 (entry.get("environment", {}), "mathlib_rev", toolchain.get("mathlib_rev")),
                 (entry.get("evidence", {}), "target_hash", task.get("target_hash")),
+                (entry.get("evidence", {}), "library_hash", task.get("library_hash")),
                 (entry.get("evidence", {}), "conversion_hash", evidence.get("conversion_hash")),
                 (entry.get("evidence", {}), "semantic_anchor", evidence.get("semantic_anchor")),
             ):
@@ -248,6 +256,7 @@ def main(argv: list[str]) -> int:
                       % (manifest_hash, home, expected_hash))
 
     projects = check_project(environment, faults)
+    faults += library.check_sources(frozen)
 
     for fault in faults[:40]:
         print("  %s" % fault)

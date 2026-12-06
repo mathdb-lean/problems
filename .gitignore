@@ -3,3 +3,5 @@
 build/
 # ftp-eval's grading workspace.
 .ftp_eval_build/
+# Python bytecode from verify.py, register.py and the tests.
+__pycache__/

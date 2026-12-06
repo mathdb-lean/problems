@@ -11,7 +11,9 @@ problems/
     E690/Challenge.lean  the same statement with `sorry` holes, the file a solver fills in
     problem.toml         what the problem is, where each statement came from, how it is checked
   …
-MathDBLib/               definitions that are MathDB's own (see below)
+MathDBLib/               definitions that are MathDB's own (see below and MATHDBLIB.md)
+MathDBLibTest/           sanity lemmas for MathDBLib
+MathDBLibCheck.lean      the checker CI runs over MathDBLib
 lakefile.toml            the Lean project every statement compiles against
 benchmark.json           the release record: every obligation, its hash and its evidence
 verify.py                checks the folders against benchmark.json
@@ -37,7 +39,8 @@ provides is copied into this repository.
 
 **`MathDBLib`** is for definitions MathDB's statements need that neither Mathlib nor
 formal-conjectures has. It is empty today: a definition belongs there only when it is genuinely
-new, and anything upstream would accept should go upstream instead.
+new, and anything upstream would accept should go upstream instead. [MATHDBLIB.md](MATHDBLIB.md)
+has the rules, and CI enforces most of them.
 
 ```sh
 lake exe cache get              # Mathlib binaries
