@@ -39,6 +39,8 @@ import tomllib
 import uuid
 from pathlib import Path
 
+import library
+
 ROOT = Path(__file__).resolve().parent
 PROBLEMS = ROOT / "problems"
 MANIFEST = ROOT / "benchmark.json"
@@ -62,16 +64,24 @@ def manifest_hash(manifest: dict) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-def write_hashes(side: Path, hashes: list[str]) -> None:
-    """Put each task's hash on its `target_hash` line, in the order the tasks appear."""
+def write_hashes(side: Path, hashes: list[str], library_hashes: list[str | None]) -> None:
+    """Put each task's hashes under its `[task.evidence]`, in the order the tasks appear.
+
+    `target_hash` is rewritten in place. `library_hash` goes on the line after it, and only
+    for a task that imports MathDBLib.
+    """
     lines = side.read_text(encoding="utf-8").splitlines(keepends=True)
     slots = [i for i, line in enumerate(lines) if re.match(r"\s*target_hash\s*=", line)]
     if len(slots) != len(hashes):
         raise SystemExit("%s: %d target_hash lines for %d tasks; give every [task.evidence] one"
                          % (side, len(slots), len(hashes)))
-    for i, value in zip(slots, hashes):
+    for i, value, lib in reversed(list(zip(slots, hashes, library_hashes))):
         indent = re.match(r"\s*", lines[i]).group(0)
         lines[i] = '%starget_hash = "%s"\n' % (indent, value)
+        if i + 1 < len(lines) and re.match(r"\s*library_hash\s*=", lines[i + 1]):
+            del lines[i + 1]
+        if lib:
+            lines.insert(i + 1, '%slibrary_hash = "%s"\n' % (indent, lib))
     side.write_text("".join(lines), encoding="utf-8", newline="\n")
 
 
@@ -94,7 +104,8 @@ def register(manifest: dict, folder: Path) -> list[str]:
     released = manifest["problems"]
     under_review = manifest.setdefault("under_review", [])
     recorded = manifest["report"]["tasks"]
-    hashes, ids = [], []
+    frozen = manifest.get("mathdblib", {}).get("modules", {})
+    hashes, library_hashes, ids = [], [], []
     for entry in entries:
         task_id = entry["id"]
         module = folder / entry.get("file", "%s.lean" % task_id)
@@ -103,6 +114,20 @@ def register(manifest: dict, folder: Path) -> list[str]:
         target = digest(module.read_text(encoding="utf-8"))
         hashes.append(target)
         ids.append(task_id)
+
+        # Freeze every library module the statement uses; refuse to move one already frozen.
+        used = library.closure(module)
+        for lib_module in used:
+            if not library.module_path(lib_module).is_file():
+                raise SystemExit("%s: %s imports %s, which does not exist"
+                                 % (folder, task_id, lib_module))
+            now = library.module_digest(lib_module)
+            if frozen.get(lib_module, now) != now:
+                raise SystemExit("%s is frozen at %s but now hashes to %s; restore it and add a "
+                                 "corrected definition under a new name (see MATHDBLIB.md)"
+                                 % (lib_module, frozen[lib_module], now))
+            frozen[lib_module] = now
+        library_hashes.append(library.library_hash(used))
 
         old = released.get(task_id, {})
         if old and old.get("question_id") != question:
@@ -129,7 +154,11 @@ def register(manifest: dict, folder: Path) -> list[str]:
         for key in TASK_FIELDS:
             if key in entry and key not in ("part", "pair_id"):
                 task[key] = entry[key]
-        released[task_id] = {**old, **task}
+        task = {**old, **task}
+        task.pop("library_hash", None)
+        if library_hashes[-1]:
+            task["library_hash"] = library_hashes[-1]
+        released[task_id] = task
         recorded[task_id] = {**recorded.get(task_id, {}), "target_hash": target}
         if not entry.get("evidence", {}).get("reviewed_by_a_person") and task_id not in under_review:
             under_review.append(task_id)
@@ -152,7 +181,12 @@ def register(manifest: dict, folder: Path) -> list[str]:
     if collection and collection not in manifest["collections"]:
         manifest["collections"] = sorted(manifest["collections"] + [collection])
 
-    write_hashes(side, hashes)
+    if frozen:
+        manifest.setdefault("mathdblib", {
+            "note": "MathDBLib modules a published statement imports, frozen at these digests. "
+                    "See MATHDBLIB.md.",
+        })["modules"] = dict(sorted(frozen.items()))
+    write_hashes(side, hashes, library_hashes)
     return ids
 
 

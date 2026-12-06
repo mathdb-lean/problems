@@ -20,3 +20,11 @@ rev = "e04cc601840dd7a37f89b821a67f3a9e3c38d9c3"
 
 [[lean_lib]]
 name = "MathDBLib"
+
+# Sanity lemmas for MathDBLib; see MATHDBLIB.md.
+[[lean_lib]]
+name = "MathDBLibTest"
+
+# The checker CI runs over MathDBLib (scripts/CheckMathDBLib.lean) and its fixtures (tests/lean).
+[[lean_lib]]
+name = "MathDBLibCheck"

@@ -17,6 +17,51 @@ jobs:
         with:
           python-version: "3.12"
       - run: python verify.py
+      - name: MathDBLib source and freeze rules reject what they should
+        run: python -m unittest discover -s tests
+
+  library:
+    # The MathDBLib rules read from the compiled library (MATHDBLIB.md), and the fixtures
+    # showing that each one rejects a module that breaks it.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: .lake/packages
+          key: lake-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+      - name: Build the library, its tests and the checker
+        run: |
+          lake exe cache get
+          lake build MathDBLib MathDBLibTest MathDBLibCheck
+      - name: Check MathDBLib
+        run: lake env lean scripts/CheckMathDBLib.lean
+      - name: The checker rejects each broken fixture
+        run: |
+          failed=0
+          for file in tests/lean/*.lean; do
+            if lake env lean "$file" > out.txt 2>&1; then
+              echo "ok  $file"
+            else
+              echo "::error file=$file::fixture failed"; cat out.txt; failed=$((failed + 1))
+            fi
+          done
+          # The controls expect the wrong message, so they must fail; otherwise
+          # #guard_msgs is not checking anything and the fixtures above prove nothing.
+          for file in tests/lean/control/*.lean; do
+            if lake env lean "$file" > out.txt 2>&1; then
+              echo "::error file=$file::control compiled"; failed=$((failed + 1))
+            else
+              echo "ok  $file (failed as it must)"
+            fi
+          done
+          test "$failed" -eq 0
 
   compile:
     # Every statement module elaborates against the project, split across shards so the

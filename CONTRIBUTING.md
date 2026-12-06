@@ -32,11 +32,12 @@ Copy the layout of an existing contributed problem, such as
   `abbrev Target : Prop`. Helper definitions go in the same namespace, above `Target`, each with a
   docstring.
 - **Imports.** Only the narrowest Mathlib modules you need, plus `FormalConjecturesUtil`,
-  `FormalConjecturesForMathlib` or `MathDBLib` when needed. Nothing outside `allowed_imports`.
+  `FormalConjecturesForMathlib` or specific `MathDBLib` modules when needed. Never import
+  `MathDBLib` itself. Nothing outside `allowed_imports`.
 - **Forbidden.** `sorry`, `axiom`, `opaque`, `local instance`, `set_option` that weakens checking,
   and any global notation or instance.
-- **`MathDBLib`.** Define what you need inline for now. Shared definitions go to `MathDBLib` only
-  under the rules in [issue 13](https://github.com/mathdb-lean/problems/issues/13).
+- **`MathDBLib`.** Define what you need inline, unless the library already has it. Adding to the
+  library follows [MATHDBLIB.md](MATHDBLIB.md), in a separate pull request from your statements.
 
 ### `<TaskId>/Challenge.lean`: what a solver fills in
 
