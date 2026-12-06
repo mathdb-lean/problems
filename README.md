@@ -15,6 +15,8 @@ MathDBLib/               definitions that are MathDB's own (see below)
 lakefile.toml            the Lean project every statement compiles against
 benchmark.json           the release record: every obligation, its hash and its evidence
 verify.py                checks the folders against benchmark.json
+register.py              records new or edited folders in benchmark.json
+CONTRIBUTING.md          how to add statements
 ```
 
 1622 obligations in 1075 problems. All of them are on MathDB.
@@ -84,6 +86,11 @@ obligation: its module, `shape`, `track` (`open` or `solved` in the literature),
 was checked against, and its evidence hashes. `benchmark.json` holds the same facts for every
 problem; `verify.py` re-derives each field from it and hashes every module, so an edit to either
 side shows up.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add statements, including running several
+agents in parallel. `register.py` does the `benchmark.json` bookkeeping for new folders.
 
 ## License
 
