@@ -11,10 +11,6 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,13 +31,15 @@ jobs:
         run: |
           lake exe cache get
           lake build MathDBLib FormalConjecturesUtil FormalConjecturesForMathlib
-      - name: Self-test
-        if: matrix.shard == 0
-        run: python check.py --self-test
-      - name: Check this shard's folders
+      - name: Do challenges with an implicit Target elaborate?
         run: |
-          ls problems | sort | awk -v n=8 -v s=${{ matrix.shard }} 'NR % n == s' > shard.txt
-          echo "$(wc -l < shard.txt) folders"
+          for f in problems/406216/RChvatal_exists_maximal_star.lean problems/406237/W160_conjecture160.lean problems/315526/WGraphConjecture2_conjecture2.lean; do
+            { cat "$f"; printf '\nnamespace Submission\ntheorem solution : Problem.Target := sorry\nend Submission\n'; } > challenge.lean
+            echo "== $f"; lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false challenge.lean 2>&1 | grep -v "linter\|\[apply\]\|^$" | head -n 12; echo "exit ${PIPESTATUS[0]}"
+          done
+      - name: Check shard 4
+        run: |
+          ls problems | sort | awk -v n=8 -v s=4 'NR % n == s' > shard.txt
           code=0; python check.py -j 4 $(cat shard.txt) > out.txt 2>&1 || code=$?
-          grep -v "^  ok  " out.txt
+          grep -v "^  ok  " out.txt | grep -v "linter\|\[apply\]"
           exit $code
