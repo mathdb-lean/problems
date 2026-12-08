@@ -1,0 +1,47 @@
+name: Try check.py (temporary)
+
+on:
+  push:
+    branches: [WarZ43/check-tool]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: .lake/packages
+          key: lake-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+      - name: Build
+        run: |
+          lake exe cache get
+          lake build MathDBLib FormalConjecturesUtil FormalConjecturesForMathlib
+      - name: Self-test
+        if: matrix.shard == 0
+        run: python check.py --self-test
+      - name: Check this shard's folders
+        run: |
+          ls problems | sort | awk -v n=8 -v s=${{ matrix.shard }} 'NR % n == s' > shard.txt
+          echo "$(wc -l < shard.txt) folders"
+          python check.py -j 4 $(cat shard.txt) > out.txt 2>&1; code=$?
+          grep -v "^  ok  " out.txt
+          exit $code

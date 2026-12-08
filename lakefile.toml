@@ -28,3 +28,7 @@ name = "MathDBLibTest"
 # The checker CI runs over MathDBLib (scripts/CheckMathDBLib.lean) and its fixtures (tests/lean).
 [[lean_lib]]
 name = "MathDBLibCheck"
+
+# The statement checker check.py runs over each module it checks (tests/statement).
+[[lean_lib]]
+name = "StatementCheck"
