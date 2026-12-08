@@ -18,6 +18,7 @@ lakefile.toml            the Lean project every statement compiles against
 benchmark.json           the release record: every obligation, its hash and its evidence
 verify.py                checks the folders against benchmark.json
 register.py              records new or edited folders in benchmark.json
+check.py                 checks folders before a pull request (StatementCheck.lean)
 CONTRIBUTING.md          how to add statements
 ```
 

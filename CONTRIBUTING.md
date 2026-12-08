@@ -101,16 +101,38 @@ Reviewers check these, and they are where statements go wrong:
 You need Python 3.11+ and, for compiling, [elan](https://github.com/leanprover/elan).
 
 ```sh
-python register.py 368422 414286 --change "Add statements for Steinitz and plank problems"
-python verify.py
-lake exe cache get
+lake exe cache get                # once: Mathlib's compiled files
 lake build MathDBLib FormalConjecturesUtil FormalConjecturesForMathlib
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false problems/368422/AEuclideanSteinitz.lean
+python register.py 368422 414286 --change "Add statements for Steinitz and plank problems"
+python check.py --changed --mathdb
 ```
 
 `register.py` writes every hash, count and mapping in `benchmark.json`, the `target_hash` lines in
 your `problem.toml` files, and the totals in `README.md`. Never edit those by hand. Rerun it after
-any change to a module, then rerun `verify.py`. A clean compile prints nothing.
+any change to a module.
+
+`check.py` checks every folder that differs from `origin/main`; you can also name folders:
+`python check.py 368422 -j 4`. It runs `verify.py` on them, then checks that:
+
+- each `Challenge.lean` is the interface for its shape, and nothing more;
+- each module compiles with CI's flags;
+- `Problem.Target` has the type its shape needs;
+- nothing in the module is an `axiom`, `opaque`, or depends on `sorry` or `native_decide`.
+  A `sorry` is only a warning to the compiler, so CI would not catch it.
+
+`--mathdb` warns when a `track` disagrees with the problem's status on mathdb.com. Explain each
+warning in the PR. None of this runs in CI, so run it before opening the PR.
+
+A module should compile in seconds. If it takes minutes, the problem is the setup, not the
+statement. Check four things:
+
+- `lake exe cache get` ran;
+- the `lake build` line above has nothing left to build;
+- `.lake` is on a local disk, not a network filesystem;
+- the machine is not short of memory (lower `-j`).
+
+Faster external checkers are fine while you iterate if they use the pinned Lean, Mathlib and
+formal-conjectures. `check.py` and CI decide.
 
 ## 5. Open the pull request
 
@@ -130,7 +152,7 @@ them to review and merge it. PRs are not merged without that review.
 - **Partition by MathDB number.** Give each agent a disjoint list of numbers and its own branch or
   worktree. Two agents must never write the same folder.
 - **Brief each agent with this file.** Sections 2–4 are the whole task. Each agent should finish
-  with `register.py` and `verify.py` passing and its modules compiling.
+  with `register.py` run and `python check.py <its numbers>` passing.
 - **Have a second agent review each statement** against the source before the PR. It should
   compare the statement to the paper, not to the first agent's summary.
 - **Conflicts are expected** in `benchmark.json` and `README.md`, because every batch changes them.
@@ -142,7 +164,7 @@ them to review and merge it. PRs are not merged without that review.
   git rebase origin/main            # stops on benchmark.json / README.md
   git checkout origin/main -- benchmark.json README.md
   python register.py <your numbers> --change "<your change line>"
-  python verify.py
+  python check.py <your numbers> --no-lean
   git add benchmark.json README.md problems && git rebase --continue
   ```
 
