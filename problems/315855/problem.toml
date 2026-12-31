@@ -1,0 +1,32 @@
+problem_id = "authored:YangMills"
+mathdb_number = 315855
+collection = "authored"
+tasks = 1
+reviewed_by_a_person = false
+prose = "For each compact simple gauge group, a nontrivial four-dimensional quantum Yang–Mills theory exists with a finite positive mass gap."
+notes = "Jaffe–Witten §4, https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf. Use closed connected unitary groups with simple Lie algebra, Wightman fields, and a conserved stress tensor generating translations. The time generator includes continuous spectrum and must have a positive excitation. Use a filtration by engineering dimension with representatives modulo free separated-point relations. Define a two-loop running effective charge via the connected stress-trace correlator. Expand Wilson expectations before the volume and continuum limits. Match separated correlations and operator products at every finite order uniformly on compact sets with derivatives. These choices specify a short-distance test. No equivalence between prescriptions or extension to contact terms is asserted. MathDB https://mathdb.com/p/315855"
+
+[source]
+name = "mathdb-lean"
+file = "problems/315855/AYangMills.lean"
+
+[policy]
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil", "MathDBLib"]
+
+[[task]]
+id = "AYangMills"
+file = "AYangMills.lean"
+module = "FtpEvalBench.AYangMills"
+challenge = "AYangMills/Challenge.lean"
+shape = "proof"
+track = "open"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "dded7ef687306cc8"
+  reviewed_by_a_person = false
