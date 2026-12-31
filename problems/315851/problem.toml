@@ -1,0 +1,35 @@
+# authored:HodgeConjecture -- contribution metadata prepared for review.
+# No release run, MathDB-issued statement UUID, or conversion audit is claimed.
+
+problem_id = "authored:HodgeConjecture"
+mathdb_number = 315851
+collection = "authored"
+tasks = 1
+reviewed_by_a_person = false
+prose = "For every non-singular complex projective variety X and every k, the classes in H^{2k}(X; Q) of Hodge type (k,k) are exactly the rational linear combinations of the cohomology classes of algebraic subvarieties of codimension k."
+notes = "P. Deligne, The Hodge Conjecture, Clay Mathematics Institute problem description, https://www.claymath.org/millennium/hodge-conjecture/ . X is presented as a compact connected complex manifold with a holomorphic embedding in projective space whose image is an algebraic set. Cohomology is singular cohomology, defined by cochains. Cycle classes are Poincare duals of fundamental cycles, and Hodge type is tested on closed smooth forms by integration over smooth simplices. https://mathdb.com/p/315851"
+
+[source]
+name = "mathdb-lean"
+file = "problems/315851/AHodgeConjecture.lean"
+
+[policy]
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil", "MathDBLib"]
+
+[[task]]
+id = "AHodgeConjecture"
+file = "AHodgeConjecture.lean"
+module = "FtpEvalBench.AHodgeConjecture"
+challenge = "AHodgeConjecture/Challenge.lean"
+shape = "proof"
+track = "open"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "63ae11b24232011a"
+  reviewed_by_a_person = false

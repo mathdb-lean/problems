@@ -1,0 +1,35 @@
+# authored:HodgeClassesAbsolute -- contribution metadata prepared for review.
+# No release run, MathDB-issued statement UUID, or conversion audit is claimed.
+
+problem_id = "authored:HodgeClassesAbsolute"
+mathdb_number = 370916
+collection = "authored"
+tasks = 1
+reviewed_by_a_person = false
+prose = "For every non-singular complex projective variety X, every Hodge class x in H^{2p}(X; Q) is absolute Hodge: for every automorphism s of C, the conjugates under s of the de Rham and finite-adelic etale components of x are the components of one rational Hodge class on the conjugate variety."
+notes = "P. Deligne (notes by J. S. Milne), Hodge cycles on abelian varieties, LNM 900 (1982), section 2. Conjugation is over all field automorphisms of C. Classes are transported by explicit representatives on Cech nerves of affine etale covers: polynomial differential forms for the de Rham component, and locally constant functions modulo every m for the etale component. That this gives the usual definition relies on theorems of Grothendieck and Artin, listed in the module docstring and not assumed in the code. https://mathdb.com/p/370916"
+
+[source]
+name = "mathdb-lean"
+file = "problems/370916/AHodgeClassesAbsolute.lean"
+
+[policy]
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil", "MathDBLib"]
+
+[[task]]
+id = "AHodgeClassesAbsolute"
+file = "AHodgeClassesAbsolute.lean"
+module = "FtpEvalBench.AHodgeClassesAbsolute"
+challenge = "AHodgeClassesAbsolute/Challenge.lean"
+shape = "proof"
+track = "open"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "b4035bc8ff46bfcd"
+  reviewed_by_a_person = false
