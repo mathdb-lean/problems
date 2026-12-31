@@ -1,0 +1,32 @@
+problem_id = "authored:ZilberPink"
+mathdb_number = 316098
+collection = "authored"
+tasks = 1
+reviewed_by_a_person = false
+prose = "Every irreducible closed subvariety in a complex semiabelian or mixed Shimura variety has finitely many maximal atypical subvarieties."
+notes = "Pink, §§2 and 4, https://people.math.ethz.ch/~pinkri/ftp/pink.pdf. Use torsion cosets and connected Shimura subdata. Work at torsion-free congruence levels and require functorial algebraic models. The strict dimension inequality is written additively and maximality ranges across all special witnesses. Reports of a solution require separate review. MathDB https://mathdb.com/p/316098"
+
+[source]
+name = "mathdb-lean"
+file = "problems/316098/AZilberPink.lean"
+
+[policy]
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil", "MathDBLib"]
+
+[[task]]
+id = "AZilberPink"
+file = "AZilberPink.lean"
+module = "FtpEvalBench.AZilberPink"
+challenge = "AZilberPink/Challenge.lean"
+shape = "proof"
+track = "open"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "ea35376132f6ae1c"
+  reviewed_by_a_person = false
