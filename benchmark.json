@@ -31517,6 +31517,22 @@
       "source_locator": "problems/348867/AAshCatoiuDirectionalLipschitz.lean#Problem.Target",
       "challenge": "AAshCatoiuDirectionalLipschitz/Challenge.lean",
       "mathdb_number": 348867
+    },
+    "AWeightMonodromy": {
+      "module": "FtpEvalBench.AWeightMonodromy",
+      "display_label": "AWeightMonodromy",
+      "task_id": "5047efbd-b7b3-5389-a6a3-8115fca61bba",
+      "question_id": "authored:WeightMonodromy",
+      "target_hash": "1ebfe8c9a08fa97a",
+      "shape": "proof",
+      "track": "open",
+      "part": null,
+      "pair_id": null,
+      "source": "mathdb-lean",
+      "source_revision": "",
+      "source_locator": "problems/378011/AWeightMonodromy.lean#Problem.Target",
+      "challenge": "AWeightMonodromy/Challenge.lean",
+      "mathdb_number": 378011
     }
   },
   "under_review": [
@@ -33141,7 +33157,8 @@
     "YPoincare_poincare_conjecture",
     "YPvsNP_P_ne_NP",
     "YRiemannHypothesis_riemannHypothesis",
-    "ZSchurTruncatedExponential_schur_truncatedExp_galoisGroup_equiv"
+    "ZSchurTruncatedExponential_schur_truncatedExp_galoisGroup_equiv",
+    "AWeightMonodromy"
   ],
   "report": {
     "tasks": {
@@ -42732,6 +42749,9 @@
       },
       "AAshCatoiuDirectionalLipschitz": {
         "target_hash": "1c1fb66bd73d8e75"
+      },
+      "AWeightMonodromy": {
+        "target_hash": "1ebfe8c9a08fa97a"
       }
     },
     "releases": [
@@ -49317,15 +49337,20 @@
           "manifest_hash": "743b74519421af42",
           "amended_at": "2026-11-21T22:08:00+00:00",
           "change": "Add 29 authored geometry and analysis statements with challenges and MathDB number mappings. Task IDs are locally generated UUIDs; MathDB statement IDs await assignment. Recompute distribution counts from the published contents."
+        },
+        {
+          "manifest_hash": "16779bc69cc94265",
+          "amended_at": "2026-12-31T05:09:20+00:00",
+          "change": "Add MathDB 378011"
         }
       ],
       "counts": {
         "collections": 14,
-        "tasks": 1622,
-        "questions": 1075,
-        "under_review": 1622
+        "tasks": 1623,
+        "questions": 1076,
+        "under_review": 1623
       },
-      "manifest_hash": "16779bc69cc94265"
+      "manifest_hash": "3b12059c4224f86a"
     }
   },
   "mathdb": {
@@ -49337,11 +49362,11 @@
     ],
     "resolved_at": "2026-10-15",
     "counts": {
-      "resolved": 1075,
+      "resolved": 1076,
       "absent_from_mathdb": 0,
       "unresolved": 0,
       "not_an_erdos_problem": 0,
-      "problems": 1075
+      "problems": 1076
     },
     "note": "MathDB's own post number and row id for each problem it has a record of. `mathdb_number` is MathDB's handle behind /p/<n>: permanent within one MathDB database and never reused, but issued per row at creation, so it is not derivable and is recorded rather than used as a folder name. It is NOT the Erdos number. `state` keeps four things apart: MathDB has a record; MathDB answered that it has none; the lookup never got an answer, which is not evidence of absence; and the problem is not an Erdos problem, so there was nothing to look up.",
     "problems": {
@@ -61321,6 +61346,12 @@
         "mathdb_number": 348867,
         "mathdb_url": "https://mathdb.com/p/348867/ash-catoiu-conjecture-on-directional-and-relative-lipschitz",
         "resolved_via": "Public MathDB page matched to the cited primary source; internal row UUID not obtained."
+      },
+      "authored:WeightMonodromy": {
+        "state": "resolved",
+        "mathdb_number": 378011,
+        "mathdb_url": "https://mathdb.com/p/378011",
+        "resolved_via": "Contributed with its MathDB number."
       }
     },
     "by_mathdb_number": {
@@ -62398,7 +62429,8 @@
       "364497": "authored:TverbergVrecica",
       "364138": "authored:TotallySeparableSausage",
       "364279": "authored:GrunbaumOrthogonalPartitions",
-      "348867": "authored:AshCatoiuDirectionalLipschitz"
+      "348867": "authored:AshCatoiuDirectionalLipschitz",
+      "378011": "authored:WeightMonodromy"
     }
   },
   "collections": [

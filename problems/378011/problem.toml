@@ -1,0 +1,32 @@
+problem_id = "authored:WeightMonodromy"
+mathdb_number = 378011
+collection = "authored"
+tasks = 1
+reviewed_by_a_person = false
+prose = "Each geometric Frobenius eigenvalue on the kth monodromy graded piece of degree w of a smooth proper variety over a non-archimedean local field is algebraic and has weight w+k."
+notes = "Ito, Conjecture 2.3, https://arxiv.org/abs/math/0308141. Use pro-étale cohomology with continuous rational ℓ-adic coefficients. The monodromy filtration uses the image and kernel formula for the difference from identity of a nontrivial unipotent inertia element, or zero when there is none. The weight is signed. The norm is squared and every complex embedding is tested. MathDB https://mathdb.com/p/378011"
+
+[source]
+name = "mathdb-lean"
+file = "problems/378011/AWeightMonodromy.lean"
+
+[policy]
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil", "MathDBLib"]
+
+[[task]]
+id = "AWeightMonodromy"
+file = "AWeightMonodromy.lean"
+module = "FtpEvalBench.AWeightMonodromy"
+challenge = "AWeightMonodromy/Challenge.lean"
+shape = "proof"
+track = "open"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "1ebfe8c9a08fa97a"
+  reviewed_by_a_person = false
