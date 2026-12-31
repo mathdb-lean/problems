@@ -1,0 +1,32 @@
+problem_id = "authored:GeneralizedRamanujan"
+mathdb_number = 405783
+collection = "authored"
+tasks = 1
+reviewed_by_a_person = false
+prose = "Every local component of a cuspidal automorphic representation of GL(n) over a number field with unitary central character is tempered for n at least two."
+notes = "Blomer and Brumley, https://arxiv.org/abs/1003.0559. Use weak containment in the local regular representation on the cuspidal spectrum, including ramified and archimedean places. Continuous vectors suffice by density. The discrete cuspidal decomposition, factorization and stability under Hilbert sums give the representation formulation. The center is reduced by a cyclic subgroup with cocompact image in the idele class group. MathDB https://mathdb.com/p/405783"
+
+[source]
+name = "mathdb-lean"
+file = "problems/405783/AGeneralizedRamanujan.lean"
+
+[policy]
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil", "MathDBLib"]
+
+[[task]]
+id = "AGeneralizedRamanujan"
+file = "AGeneralizedRamanujan.lean"
+module = "FtpEvalBench.AGeneralizedRamanujan"
+challenge = "AGeneralizedRamanujan/Challenge.lean"
+shape = "proof"
+track = "open"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "917d573ab7d08580"
+  reviewed_by_a_person = false
