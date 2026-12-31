@@ -1,0 +1,32 @@
+problem_id = "authored:MumfordTate"
+mathdb_number = 332879
+collection = "authored"
+tasks = 1
+reviewed_by_a_person = false
+prose = "For an abelian variety over a number field, the identity component of the ℓ-adic monodromy group equals the Mumford–Tate group extended to the ℓ-adic field, for every prime ℓ."
+notes = "Sutherland, Sato–Tate distributions, https://arxiv.org/abs/1604.01256. A projective uniformization over the number field is specified by its addition graph. Both sides use the same lattice basis. The intersection over finite extensions picks out connected monodromy. Equality is checked on geometric points in characteristic zero. Reports of a solution require separate review. MathDB https://mathdb.com/p/332879"
+
+[source]
+name = "mathdb-lean"
+file = "problems/332879/AMumfordTate.lean"
+
+[policy]
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil", "MathDBLib"]
+
+[[task]]
+id = "AMumfordTate"
+file = "AMumfordTate.lean"
+module = "FtpEvalBench.AMumfordTate"
+challenge = "AMumfordTate/Challenge.lean"
+shape = "proof"
+track = "open"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "7c7d5172c6a74f5f"
+  reviewed_by_a_person = false
