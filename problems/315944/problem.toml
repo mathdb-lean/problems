@@ -1,0 +1,32 @@
+problem_id = "authored:TateConjecture"
+mathdb_number = 315944
+collection = "authored"
+tasks = 1
+reviewed_by_a_person = false
+prose = "Every Galois invariant class of degree 2i and twist i on a smooth projective geometrically irreducible variety over a finitely generated field is a rational ℓ-adic linear combination of classes of codimension i cycles over that field."
+notes = "Tate, Algebraic cycles and poles of zeta functions (1965). In degree 2i localization and purity identify geometric coniveau i with the span of geometric cycle classes. Descent for an invariant sum uses finite orbit averaging and rational coefficients. Work over the algebraic closure by purely inseparable invariance. Use pullback and the i-th power of the cyclotomic character on pro-étale cochains. MathDB https://mathdb.com/p/315944"
+
+[source]
+name = "mathdb-lean"
+file = "problems/315944/ATateConjecture.lean"
+
+[policy]
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil", "MathDBLib"]
+
+[[task]]
+id = "ATateConjecture"
+file = "ATateConjecture.lean"
+module = "FtpEvalBench.ATateConjecture"
+challenge = "ATateConjecture/Challenge.lean"
+shape = "proof"
+track = "open"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "9314f3954d80a120"
+  reviewed_by_a_person = false
