@@ -1,0 +1,35 @@
+# authored:StandardConjectures -- contribution metadata prepared for review.
+# No release run, MathDB-issued statement UUID, or conversion audit is claimed.
+
+problem_id = "authored:StandardConjectures"
+mathdb_number = 315943
+collection = "authored"
+tasks = 1
+reviewed_by_a_person = false
+prose = "For every field k, every Weil cohomology theory with coefficients in a field of characteristic 0 and every smooth projective variety X over k, the standard conjectures B(X) (Lefschetz type), C(X) (Kunneth type), D(X) (homological equals numerical equivalence) and Hdg(X) (Hodge type) hold."
+notes = "A. Grothendieck, Standard conjectures on algebraic cycles (1969); S. Kleiman, Algebraic cycles and the Weil conjectures (1968) and The standard conjectures (1994). The Weil cohomology axioms are Kleiman (1968), section 1.2, with strong Lefschetz added. Varieties are smooth, geometrically integral and projective over an arbitrary field. Intersection multiplicities use Serre's Tor formula. D(X) is tested on properly meeting cycles. https://mathdb.com/p/315943"
+
+[source]
+name = "mathdb-lean"
+file = "problems/315943/AStandardConjectures.lean"
+
+[policy]
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil", "MathDBLib"]
+
+[[task]]
+id = "AStandardConjectures"
+file = "AStandardConjectures.lean"
+module = "FtpEvalBench.AStandardConjectures"
+challenge = "AStandardConjectures/Challenge.lean"
+shape = "proof"
+track = "open"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "0dfdc9723f3f5caf"
+  reviewed_by_a_person = false
