@@ -31517,6 +31517,86 @@
       "source_locator": "problems/348867/AAshCatoiuDirectionalLipschitz.lean#Problem.Target",
       "challenge": "AAshCatoiuDirectionalLipschitz/Challenge.lean",
       "mathdb_number": 348867
+    },
+    "AFarrellJones": {
+      "module": "FtpEvalBench.AFarrellJones",
+      "display_label": "AFarrellJones",
+      "task_id": "5eeb12d8-6f08-5fd2-9fec-f2ec51c37bea",
+      "question_id": "authored:FarrellJones",
+      "target_hash": "be815e722bbe3bda",
+      "shape": "proof",
+      "track": "open",
+      "part": null,
+      "pair_id": null,
+      "source": "mathdb-lean",
+      "source_revision": "",
+      "source_locator": "problems/315862/AFarrellJones.lean#Problem.Target",
+      "challenge": "AFarrellJones/Challenge.lean",
+      "mathdb_number": 315862
+    },
+    "ANovikovConjecture": {
+      "module": "FtpEvalBench.ANovikovConjecture",
+      "display_label": "ANovikovConjecture",
+      "task_id": "b459bfcb-ea3e-5188-9941-e521e7ee7df8",
+      "question_id": "authored:NovikovConjecture",
+      "target_hash": "a99b6aa0bf56b051",
+      "shape": "proof",
+      "track": "open",
+      "part": null,
+      "pair_id": null,
+      "source": "mathdb-lean",
+      "source_revision": "",
+      "source_locator": "problems/316146/ANovikovConjecture.lean#Problem.Target",
+      "challenge": "ANovikovConjecture/Challenge.lean",
+      "mathdb_number": 316146
+    },
+    "AGrothendieckTeichmuller": {
+      "module": "FtpEvalBench.AGrothendieckTeichmuller",
+      "display_label": "AGrothendieckTeichmuller",
+      "task_id": "9a9ed4eb-3078-5fdf-9a91-d712f27f161e",
+      "question_id": "authored:GrothendieckTeichmuller",
+      "target_hash": "4087d0d6bcd87414",
+      "shape": "proof",
+      "track": "open",
+      "part": null,
+      "pair_id": null,
+      "source": "mathdb-lean",
+      "source_revision": "",
+      "source_locator": "problems/348860/AGrothendieckTeichmuller.lean#Problem.Target",
+      "challenge": "AGrothendieckTeichmuller/Challenge.lean",
+      "mathdb_number": 348860
+    },
+    "ATerminationOfFlips": {
+      "module": "FtpEvalBench.ATerminationOfFlips",
+      "display_label": "ATerminationOfFlips",
+      "task_id": "8b108190-03cc-5af0-93d7-488345a18efd",
+      "question_id": "authored:TerminationOfFlips",
+      "target_hash": "37204bb85411e2a3",
+      "shape": "proof",
+      "track": "open",
+      "part": null,
+      "pair_id": null,
+      "source": "mathdb-lean",
+      "source_revision": "",
+      "source_locator": "problems/394012/ATerminationOfFlips.lean#Problem.Target",
+      "challenge": "ATerminationOfFlips/Challenge.lean",
+      "mathdb_number": 394012
+    },
+    "AMetricSYZ": {
+      "module": "FtpEvalBench.AMetricSYZ",
+      "display_label": "AMetricSYZ",
+      "task_id": "764b72de-0006-5ce6-baad-c088a983c8dc",
+      "question_id": "authored:MetricSYZ",
+      "target_hash": "e0b608d27cdfe37c",
+      "shape": "proof",
+      "track": "open",
+      "part": null,
+      "pair_id": null,
+      "source": "mathdb-lean",
+      "source_revision": "",
+      "source_locator": "problems/397030/AMetricSYZ.lean#Problem.Target",
+      "challenge": "AMetricSYZ/Challenge.lean",
+      "mathdb_number": 397030
     }
   },
   "under_review": [
@@ -33141,7 +33221,12 @@
     "YPoincare_poincare_conjecture",
     "YPvsNP_P_ne_NP",
     "YRiemannHypothesis_riemannHypothesis",
-    "ZSchurTruncatedExponential_schur_truncatedExp_galoisGroup_equiv"
+    "ZSchurTruncatedExponential_schur_truncatedExp_galoisGroup_equiv",
+    "AFarrellJones",
+    "ANovikovConjecture",
+    "AGrothendieckTeichmuller",
+    "ATerminationOfFlips",
+    "AMetricSYZ"
   ],
   "report": {
     "tasks": {
@@ -42732,6 +42817,21 @@
       },
       "AAshCatoiuDirectionalLipschitz": {
         "target_hash": "1c1fb66bd73d8e75"
+      },
+      "AFarrellJones": {
+        "target_hash": "be815e722bbe3bda"
+      },
+      "ANovikovConjecture": {
+        "target_hash": "a99b6aa0bf56b051"
+      },
+      "AGrothendieckTeichmuller": {
+        "target_hash": "4087d0d6bcd87414"
+      },
+      "ATerminationOfFlips": {
+        "target_hash": "37204bb85411e2a3"
+      },
+      "AMetricSYZ": {
+        "target_hash": "e0b608d27cdfe37c"
       }
     },
     "releases": [
@@ -49317,15 +49417,20 @@
           "manifest_hash": "743b74519421af42",
           "amended_at": "2026-11-21T22:08:00+00:00",
           "change": "Add 29 authored geometry and analysis statements with challenges and MathDB number mappings. Task IDs are locally generated UUIDs; MathDB statement IDs await assignment. Recompute distribution counts from the published contents."
+        },
+        {
+          "manifest_hash": "16779bc69cc94265",
+          "amended_at": "2026-12-31T20:08:02+00:00",
+          "change": "Add Lean statements for five conjectures"
         }
       ],
       "counts": {
         "collections": 14,
-        "tasks": 1622,
-        "questions": 1075,
-        "under_review": 1622
+        "tasks": 1627,
+        "questions": 1080,
+        "under_review": 1627
       },
-      "manifest_hash": "16779bc69cc94265"
+      "manifest_hash": "07fa1ac78b84a13c"
     }
   },
   "mathdb": {
@@ -49337,11 +49442,11 @@
     ],
     "resolved_at": "2026-10-15",
     "counts": {
-      "resolved": 1075,
+      "resolved": 1080,
       "absent_from_mathdb": 0,
       "unresolved": 0,
       "not_an_erdos_problem": 0,
-      "problems": 1075
+      "problems": 1080
     },
     "note": "MathDB's own post number and row id for each problem it has a record of. `mathdb_number` is MathDB's handle behind /p/<n>: permanent within one MathDB database and never reused, but issued per row at creation, so it is not derivable and is recorded rather than used as a folder name. It is NOT the Erdos number. `state` keeps four things apart: MathDB has a record; MathDB answered that it has none; the lookup never got an answer, which is not evidence of absence; and the problem is not an Erdos problem, so there was nothing to look up.",
     "problems": {
@@ -61321,6 +61426,36 @@
         "mathdb_number": 348867,
         "mathdb_url": "https://mathdb.com/p/348867/ash-catoiu-conjecture-on-directional-and-relative-lipschitz",
         "resolved_via": "Public MathDB page matched to the cited primary source; internal row UUID not obtained."
+      },
+      "authored:FarrellJones": {
+        "state": "resolved",
+        "mathdb_number": 315862,
+        "mathdb_url": "https://mathdb.com/p/315862",
+        "resolved_via": "Contributed with its MathDB number."
+      },
+      "authored:NovikovConjecture": {
+        "state": "resolved",
+        "mathdb_number": 316146,
+        "mathdb_url": "https://mathdb.com/p/316146",
+        "resolved_via": "Contributed with its MathDB number."
+      },
+      "authored:GrothendieckTeichmuller": {
+        "state": "resolved",
+        "mathdb_number": 348860,
+        "mathdb_url": "https://mathdb.com/p/348860",
+        "resolved_via": "Contributed with its MathDB number."
+      },
+      "authored:TerminationOfFlips": {
+        "state": "resolved",
+        "mathdb_number": 394012,
+        "mathdb_url": "https://mathdb.com/p/394012",
+        "resolved_via": "Contributed with its MathDB number."
+      },
+      "authored:MetricSYZ": {
+        "state": "resolved",
+        "mathdb_number": 397030,
+        "mathdb_url": "https://mathdb.com/p/397030",
+        "resolved_via": "Contributed with its MathDB number."
       }
     },
     "by_mathdb_number": {
@@ -62398,7 +62533,12 @@
       "364497": "authored:TverbergVrecica",
       "364138": "authored:TotallySeparableSausage",
       "364279": "authored:GrunbaumOrthogonalPartitions",
-      "348867": "authored:AshCatoiuDirectionalLipschitz"
+      "348867": "authored:AshCatoiuDirectionalLipschitz",
+      "315862": "authored:FarrellJones",
+      "316146": "authored:NovikovConjecture",
+      "348860": "authored:GrothendieckTeichmuller",
+      "394012": "authored:TerminationOfFlips",
+      "397030": "authored:MetricSYZ"
     }
   },
   "collections": [

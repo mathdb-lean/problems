@@ -1,0 +1,35 @@
+# authored:NovikovConjecture -- contribution metadata prepared for review.
+# No release run, MathDB-issued statement UUID, or conversion audit is claimed.
+
+problem_id = "authored:NovikovConjecture"
+mathdb_number = 316146
+collection = "authored"
+tasks = 1
+reviewed_by_a_person = false
+prose = "For every discrete group G and every class x in H^*(BG; Q), the higher signature sign_x(M, f) = <L(M) cup f^*x, [M]> of closed connected oriented smooth manifolds M with a map f : M -> BG is an oriented homotopy invariant: sign_x(M', f o h) = sign_x(M, f) for every orientation-preserving homotopy equivalence h : M' -> M."
+notes = "S. C. Ferry, A. Ranicki, J. Rosenberg, A history and survey of the Novikov conjecture, LMS Lecture Note Ser. 226 (1995), 7-66, section Higher signatures (p. 12) and Novikov Conjecture for Gamma (p. 17). https://webhomes.maths.ed.ac.uk/~v1ranick/papers/history.pdf A. Hatcher, Vector bundles and K-theory, Theorem 3.2 with its proof and section 3.2 (Chern classes from the projective bundle, Pontryagin classes). https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf Statement as on the MathDB page and in Ferry-Ranicki-Rosenberg; M is connected as on the MathDB page, which the survey does not ask for, and the general case follows componentwise. The page asks to prove the conjecture or find a counterexample; the proof shape follows the conjectured direction. Cohomology is singular cohomology with rational coefficients, written with explicit singular cochains because cup products are needed; x is any rational cocycle, possibly inhomogeneous. BG is any CW complex of type K(G,1), G any discrete group (in Type), not only finitely presented. An orientation of a closed connected n-manifold is a generator [M] of H_n(M;Z), given by a cycle; h preserves orientation if h_*[M'] = [M]. The maps f and h are only continuous. M' has the same dimension as M, which is automatic. Dimension 0 is allowed. p_i(M) = (-1)^i c_2i(TM tensor C), with Chern classes defined by the projective bundle relation as in Hatcher: the sum of (-1)^i pi^*(p_i) h^(n-2i) vanishes in H^2n(P(TM tensor C);Q), where h is pulled back from a generator of H^2(CP^(N-1);Z) by the derivative of an immersion M -> R^N; the odd Chern classes vanish rationally. L(M) is given by Hirzebruch's polynomials of the power series sqrt(z)/tanh(sqrt(z)), so L_1 = p_1/3 and L_2 = (7p_2 - p_1^2)/45. The Pontryagin cocycle exists and is unique up to coboundary by Whitney's and the Leray-Hirsch theorems; the higher signature does not depend on the representatives of the classes, and the target quantifies over all of them. No de Rham theory or curvature is used. MathDB: https://mathdb.com/p/316146. MathDB row and statement UUIDs await maintainer assignment/confirmation."
+
+[source]
+name = "mathdb-lean"
+file = "problems/316146/ANovikovConjecture.lean"
+
+[policy]
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil", "MathDBLib"]
+
+[[task]]
+id = "ANovikovConjecture"
+file = "ANovikovConjecture.lean"
+module = "FtpEvalBench.ANovikovConjecture"
+challenge = "ANovikovConjecture/Challenge.lean"
+shape = "proof"
+track = "open"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "a99b6aa0bf56b051"
+  reviewed_by_a_person = false

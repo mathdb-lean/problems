@@ -1,0 +1,35 @@
+# authored:TerminationOfFlips -- contribution metadata prepared for review.
+# No release run, MathDB-issued statement UUID, or conversion audit is claimed.
+
+problem_id = "authored:TerminationOfFlips"
+mathdb_number = 394012
+collection = "authored"
+tasks = 1
+reviewed_by_a_person = false
+prose = "Let S be a variety over an algebraically closed field of characteristic 0 and let (X_0, B_0) be a Q-factorial klt pair, projective over S, with B_0 an effective R-divisor. Then there is no infinite sequence (X_0, B_0) --> (X_1, B_1) --> (X_2, B_2) --> ... of (K_{X_i} + B_i)-flips over S."
+notes = "C. Birkar, P. Cascini, C. D. Hacon, J. McKernan, Existence of minimal models for varieties of log general type, J. Amer. Math. Soc. 23 (2010), 405-468, arXiv:math/0610203, section 3.1 (R-divisors, relative ampleness, klt) and Definition 3.10.1 (flips). https://arxiv.org/abs/math/0610203 C. Birkar, ACC for log canonical thresholds and termination of log flips, arXiv:math/0502116, Conjecture 1.1 (termination, for lc pairs). https://arxiv.org/abs/math/0502116 The target is the klt conjecture stated on the MathDB page, in all dimensions, with real boundary coefficients and an arbitrary variety S as base; the variants for dlt and lc pairs are not included. Prime divisors are the codimension one points of the scheme and orders of vanishing are Mathlib's Scheme.ord. K_X is the divisor of a nonzero rational top form dt_1 ^ ... ^ dt_n; all conditions are invariant under linear equivalence. Klt is tested on all normal varieties Y proper and birational over X instead of log resolutions only, which is equivalent by Hironaka's theorem. Relative ampleness is the usual one for the invertible sheaf O(D); an R-divisor is relatively ample if it is a positive real combination of relatively ample Cartier divisors. A morphism is projective if it is proper and has a relatively ample Cartier divisor. The contraction X -> Z of a (K+B)-negative extremal ray of NE(X/S) is expressed as in BCHM Definition 3.10.1: projective, birational, small, -(K+B) relatively ample and relative Picard number one, together with Z projective over S; by the contraction theorem this is the same. The relative Picard number is defined with intersection numbers with contracted curves. Isomorphisms are not flipping contractions, as their relative Picard number is zero. In dimension at most 2 there are no flips, so the statement holds trivially there. Q-factoriality, klt and projectivity over S are imposed on the first pair only, since flips preserve them. The MathDB page mentions unverified claims in dimensions 4 and 5; the general conjecture is open. MathDB: https://mathdb.com/p/394012. MathDB row and statement UUIDs await maintainer assignment/confirmation."
+
+[source]
+name = "mathdb-lean"
+file = "problems/394012/ATerminationOfFlips.lean"
+
+[policy]
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil", "MathDBLib"]
+
+[[task]]
+id = "ATerminationOfFlips"
+file = "ATerminationOfFlips.lean"
+module = "FtpEvalBench.ATerminationOfFlips"
+challenge = "ATerminationOfFlips/Challenge.lean"
+shape = "proof"
+track = "open"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "37204bb85411e2a3"
+  reviewed_by_a_person = false
