@@ -1,0 +1,35 @@
+# authored:FarrellJones -- contribution metadata prepared for review.
+# No release run, MathDB-issued statement UUID, or conversion audit is claimed.
+
+problem_id = "authored:FarrellJones"
+mathdb_number = 315862
+collection = "authored"
+tasks = 1
+reviewed_by_a_person = false
+prose = "For every group G, every associative unital ring R (with involution in the L-theory case) and every integer n, the assembly maps H_n^G(E_VCyc G; K_R) -> K_n(RG) and H_n^G(E_VCyc G; L_R^<-infinity>) -> L_n^<-infinity>(RG), induced by the projection of the classifying space for virtually cyclic subgroups to a point, are isomorphisms."
+notes = "W. Lueck and H. Reich, The Baum-Connes and the Farrell-Jones conjectures in K- and L-theory, Conjecture 2.2 (the statement). https://arxiv.org/abs/math/0402405 The assembly maps are expressed through the obstruction category O^G(E_VCyc G; R): Target says that its K-groups and its L-groups vanish in all degrees. For each fixed coefficient ring R this is equivalent to bijectivity of the assembly map for that R in all degrees, by the diagram in the proof of Proposition 3.8 of A. Bartels, W. Lueck, H. Reich, The K-theoretic Farrell-Jones conjecture for hyperbolic groups (with Lemma 3.6 and Theorem 3.7) https://arxiv.org/abs/math/0701434 ; that argument is made one coefficient category at a time, and the quantifier over all coefficient categories in the statement of Proposition 3.8 is needed there only because vanishing is assumed in high degrees only. A. Bartels, W. Lueck, The Borel conjecture for hyperbolic and CAT(0)-groups, section 4.4 (definition of the category, for arbitrary groups; the 2007 paper takes G finitely generated) and the paragraph after Theorem 5.1 https://arxiv.org/abs/0901.0442 assert, without writing out details, that the argument carries over to L-theory. The equivalence for a fixed ring is read off from these proofs; the numbered statements give only that vanishing implies isomorphism, for all coefficient categories together. Coefficients are untwisted rings; the stronger conjecture with coefficients in all additive G-categories is not what is stated. E_VCyc G is the full simplex with the weak topology on the disjoint union of the cosets G/V, V virtually cyclic (finite groups included). Non-connective K-theory is obtained from Waldhausen's s-construction applied to the idempotent completion of the bounded category over Z^m, for all m, n >= 0; this covers all integer degrees. L-groups are quadratic, 2 need not be invertible. Because the first conjunct makes all K-groups of the obstruction category vanish, all decorations agree, and the groups L^<-infinity> are Witt groups of +1- and -1-quadratic forms; the second conjunct expresses the L-theoretic conjecture only together with the first, and Target is their conjunction. Groups and rings are in Type; the group is arbitrary, not only finitely generated. MathDB: https://mathdb.com/p/315862. MathDB row and statement UUIDs await maintainer assignment/confirmation."
+
+[source]
+name = "mathdb-lean"
+file = "problems/315862/AFarrellJones.lean"
+
+[policy]
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+allowed_imports = ["Init", "Std", "Batteries", "Aesop", "Qq", "Plausible", "Mathlib", "FormalConjecturesForMathlib", "FormalConjecturesUtil", "MathDBLib"]
+
+[[task]]
+id = "AFarrellJones"
+file = "AFarrellJones.lean"
+module = "FtpEvalBench.AFarrellJones"
+challenge = "AFarrellJones/Challenge.lean"
+shape = "proof"
+track = "open"
+declaration = "Target"
+
+  [task.environment]
+  lean = "leanprover/lean4:v4.33.1"
+  mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+  [task.evidence]
+  target_hash = "be815e722bbe3bda"
+  reviewed_by_a_person = false
