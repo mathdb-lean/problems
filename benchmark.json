@@ -31523,7 +31523,7 @@
       "display_label": "AGlobalLanglands",
       "task_id": "b757a266-d3b5-5c39-bfab-85cd30858b8a",
       "question_id": "authored:GlobalLanglands",
-      "target_hash": "7d0a0cf474559a41",
+      "target_hash": "875c19546ba4c61b",
       "shape": "proof",
       "track": "open",
       "part": null,
@@ -42751,7 +42751,7 @@
         "target_hash": "1c1fb66bd73d8e75"
       },
       "AGlobalLanglands": {
-        "target_hash": "7d0a0cf474559a41"
+        "target_hash": "875c19546ba4c61b"
       }
     },
     "releases": [
@@ -49340,7 +49340,7 @@
         },
         {
           "manifest_hash": "16779bc69cc94265",
-          "amended_at": "2026-12-31T08:59:02+00:00",
+          "amended_at": "2026-12-31T09:01:40+00:00",
           "change": "Add MathDB 405775"
         }
       ],
@@ -49350,7 +49350,7 @@
         "questions": 1076,
         "under_review": 1623
       },
-      "manifest_hash": "a7e942efa9e2d9b1"
+      "manifest_hash": "96e14cf780ad9a29"
     }
   },
   "mathdb": {

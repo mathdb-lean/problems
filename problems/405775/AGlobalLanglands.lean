@@ -343,6 +343,14 @@ def Cosets (A : Datum K n d r) (w : FinitePlace K) (a : LocalGL n (Sum.inr w))
   (∀ i j, U ((g i)⁻¹ * g j) → i = j) ∧
     ∀ y, (∃ u v, U u ∧ U v ∧ y = u * a * v) ↔ ∃ i, U ((g i)⁻¹ * y)
 
+/-- A spherical joint eigenvector at a finite place. An arbitrary sum of
+automorphic forms need not satisfy this, even for a split torus. -/
+def SphericalEigen {A : Datum K n d r} (f : adelic A → ℂ) (w : FinitePlace K) : Prop :=
+  (∀ g, InGroup A w g → g ∈ standard n (Sum.inr w) → shift f w g = f) ∧
+    ∀ a, InGroup A w a →
+      ∃ (k : ℕ) (g : Fin k → LocalGL n (Sum.inr w)) (c : ℂ),
+        Cosets A w a g ∧ ∀ x, (∑ l, shift f w (g l) x) = c * f x
+
 /-- Residue cardinality in the standard normalization of the finite place. -/
 def NormSize (w : FinitePlace K) (q : ℕ) : Prop :=
   1 < q ∧ ∃ a : K, w a * (q : ℝ) = 1 ∧ ∀ x : K, w x < 1 → w x ≤ w a
@@ -407,7 +415,7 @@ abbrev Target : Prop :=
     (n d r m e s : ℕ) (H : Datum K n d r) (G : Datum K m e s),
     0 < n → 0 < d → 0 < m → 0 < e → Valid H ι → Valid G ι →
     ∀ (h : Mat d ℂ → Mat e ℂ) (b : Gamma K → Mat e ℂ), LMap H G h b →
-    ∀ f : adelic H → ℂ, Form f →
+    ∀ f : adelic H → ℂ, Form f → (∀ᶠ w in Filter.cofinite, SphericalEigen f w) →
       ∃ g : adelic G → ℂ, Form g ∧ ∀ᶠ w in Filter.cofinite, Transfer ι h b f g w
 
 end Problem

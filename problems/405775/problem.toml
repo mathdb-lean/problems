@@ -4,7 +4,7 @@ collection = "authored"
 tasks = 1
 reviewed_by_a_person = false
 prose = "Every automorphic representation of a quasi-split connected reductive group admits weak transfer along every L-homomorphism to another such group over the same number field."
-notes = "Borel and Jacquet, Automorphic forms and automorphic representations, and Borel, Automorphic L-functions (Corvallis 1979). Use rational matrix equations with based dual root data and pinned Galois actions. Express the almost-everywhere condition by simultaneous spherical eigencharacters, using automorphic finiteness and the normalized spherical function. No local matching at the exceptional places. MathDB https://mathdb.com/p/405775"
+notes = "Borel and Jacquet, Automorphic forms and automorphic representations, and Borel, Automorphic L-functions (Corvallis 1979). Use rational matrix equations with based dual root data and pinned Galois actions. Express the almost-everywhere condition by simultaneous spherical eigencharacters, using automorphic finiteness and the normalized spherical function. Require the source to be a joint eigenvector away from finitely many places, excluding sums of unrelated Hecke characters. No local matching at the exceptional places. MathDB https://mathdb.com/p/405775"
 
 [source]
 name = "mathdb-lean"
@@ -28,5 +28,5 @@ declaration = "Target"
   mathlib_rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
   [task.evidence]
-  target_hash = "7d0a0cf474559a41"
+  target_hash = "875c19546ba4c61b"
   reviewed_by_a_person = false
